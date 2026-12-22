@@ -36,11 +36,10 @@ export default function DeadlockNavbar() {
         {/* Brand Logo & Name */}
         <a
           href="#"
-          className={`pointer-events-auto flex items-center gap-3 px-4 py-2.5 rounded-full backdrop-blur-xl border transition-all duration-300 ${
-            isScrolled
-              ? "bg-black/80 border-slate-800 shadow-xl"
-              : "bg-black/40 border-white/10"
-          }`}
+          className={`pointer-events-auto flex items-center gap-3 px-4 py-2.5 rounded-full backdrop-blur-xl border transition-all duration-300 ${isScrolled
+            ? "bg-[#141418]/95 border-white/15 shadow-xl"
+            : "bg-[#141418]/85 border-white/15 shadow-lg"
+            }`}
         >
           <img
             src={logoUrl}
@@ -54,17 +53,16 @@ export default function DeadlockNavbar() {
 
         {/* Desktop Nav Items */}
         <nav
-          className={`hidden md:flex pointer-events-auto items-center gap-1 p-1.5 rounded-full backdrop-blur-xl border transition-all duration-300 ${
-            isScrolled
-              ? "bg-black/80 border-slate-800 shadow-xl"
-              : "bg-black/40 border-white/10"
-          }`}
+          className={`hidden md:flex pointer-events-auto items-center gap-1 p-1.5 rounded-full backdrop-blur-xl border transition-all duration-300 ${isScrolled
+            ? "bg-[#141418]/95 border-white/15 shadow-xl"
+            : "bg-[#141418]/85 border-white/15 shadow-lg"
+            }`}
         >
           {navItems.map((item) => (
             <a
               key={item.name}
               href={item.href}
-              className="px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+              className="px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider text-[#F5F2EB]/85 hover:text-white hover:bg-white/15 transition-colors"
             >
               {item.name}
             </a>
@@ -75,7 +73,7 @@ export default function DeadlockNavbar() {
         <div className="hidden md:flex pointer-events-auto">
           <a
             href="#contact"
-            className="px-5 py-2.5 rounded-full bg-white text-slate-950 hover:bg-slate-200 text-xs font-mono uppercase tracking-widest font-semibold transition-all shadow-lg hover:scale-105 active:scale-95"
+            className="px-5 py-2.5 rounded-full bg-[#F5F2EB] text-[#141418] border border-[#141418]/20 hover:bg-[#E8E1D5] text-xs font-mono uppercase tracking-widest font-semibold transition-all shadow-lg hover:scale-105 active:scale-95"
           >
             Start Project
           </a>

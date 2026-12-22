@@ -119,9 +119,8 @@ export default function DeadlockBentoGrid() {
               >
                 {/* Background glow on hover */}
                 <div
-                  className={`absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent transition-opacity duration-500 pointer-events-none ${
-                    isHovered ? "opacity-100" : "opacity-0"
-                  }`}
+                  className={`absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent transition-opacity duration-500 pointer-events-none ${isHovered ? "opacity-100" : "opacity-0"
+                    }`}
                 />
 
                 {/* Card Top: Icon & Category */}
@@ -129,7 +128,7 @@ export default function DeadlockBentoGrid() {
                   <div className="w-12 h-12 rounded-2xl bg-black/50 border border-white/10 flex items-center justify-center text-white group-hover:scale-110 group-hover:bg-[#F5F2EB] group-hover:text-[#141418] transition-all duration-300">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-widest px-3 py-1 rounded-full bg-black/50 border border-white/10">
+                  <span className="text-[11px] font-mono text-[#141418] font-medium uppercase tracking-widest px-3 py-1 rounded-full bg-[#F5F2EB] border border-[#E8E1D5]">
                     {item.category}
                   </span>
                 </div>

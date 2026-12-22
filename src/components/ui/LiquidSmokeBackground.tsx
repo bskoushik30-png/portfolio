@@ -119,11 +119,11 @@ const fragmentShader = /* glsl */ `
     float f = fbm(p + 2.8 * r);
     float swirl = clamp(f * 0.5 + 0.5, 0.0, 1.0);
 
-    // Color palette (Cool Fog & Graphite)
-    vec3 colBase   = vec3(0.9490, 0.9529, 0.9608); // #F2F3F5 soft mist
-    vec3 colMid    = vec3(0.8863, 0.8941, 0.9098); // #E2E4E8 cool fog
-    vec3 colShadow = vec3(0.8118, 0.8275, 0.8549); // #CFD3DA mineral grey
-    vec3 colVein   = vec3(0.0784, 0.0784, 0.0941); // #141418 carbon ink
+    // Color palette
+    vec3 colBase   = vec3(0.9608, 0.9490, 0.9216); // #F5F2EB warm beige
+    vec3 colMid    = vec3(0.9098, 0.8824, 0.8353); // #E8E1D5 warm sand
+    vec3 colShadow = vec3(0.8392, 0.8078, 0.7451); // #D6CEBE mineral shadow
+    vec3 colVein   = vec3(0.0784, 0.0784, 0.0941); // #141418 deep ink/carbon
 
     // Blend base -> midtone -> mineral shadow
     vec3 color = mix(colShadow, colMid, smoothstep(0.18, 0.55, swirl));

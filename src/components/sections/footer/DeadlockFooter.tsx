@@ -75,7 +75,7 @@ export default function DeadlockFooter() {
                 Direct Contact
               </h4>
               <p className="text-sm font-light text-slate-300 mb-2">
-                
+
               </p>
               <p className="text-xs font-mono text-slate-500 mb-6">
                 San Francisco, CA • Remote Global Studio

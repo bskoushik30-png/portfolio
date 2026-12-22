@@ -280,9 +280,9 @@ export default function ParticleHero({
       const data = imgData.data;
 
       const points: THREE.Vector3[] = [];
-      const scaleX = 13.5;
+      const scaleX = 12.2;
       const scaleY = (sampleHeight / sampleWidth) * scaleX;
-      const yOffset = 1.2;
+      const yOffset = 1.65;
 
       // Sample pixels with threshold
       for (let y = 0; y < sampleHeight; y += 2) {
@@ -463,12 +463,12 @@ export default function ParticleHero({
         </div>
 
         {/* Hero Tagline & Interactive Prompts */}
-        <div className="relative z-20 pb-12 text-center max-w-4xl px-6 flex flex-col items-center">
+        <div className="relative z-20 pb-8 text-center max-w-4xl px-6 flex flex-col items-center">
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: isLoaded ? 1 : 0, y: isLoaded ? 0 : 30 }}
             transition={{ duration: 1, delay: 0.8 }}
-            className="text-4xl md:text-6xl lg:text-7xl font-light tracking-tight text-[#141418] mb-4"
+            className="text-4xl md:text-6xl lg:text-7xl font-light tracking-tight text-[#141418] mb-3"
           >
             {tagline}
           </motion.h1>
@@ -477,7 +477,7 @@ export default function ParticleHero({
             initial={{ opacity: 0 }}
             animate={{ opacity: isLoaded ? 0.75 : 0 }}
             transition={{ duration: 1, delay: 1.2 }}
-            className="text-sm md:text-base text-[#141418]/75 max-w-lg mb-8 font-mono tracking-wide"
+            className="text-sm md:text-base text-[#141418]/75 max-w-lg mb-6 font-mono tracking-wide"
           >
             Precision engineering • WebGL Experiences • Autonomous Web Solutions
           </motion.p>

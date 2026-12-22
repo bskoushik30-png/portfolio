@@ -1,9 +1,69 @@
+import { useState, type FormEvent } from "react";
 import { motion } from "motion/react";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
-import { useSiteForm } from "@/components/kit/submitForm";
 
 export default function DeadlockContactSection() {
-  const form = useSiteForm();
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (sending) return;
+
+    const formEl = e.currentTarget;
+    const data = new FormData(formEl);
+    if (String(data.get("_hp") || "").trim()) return;
+
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const category = String(data.get("category") || "").trim();
+    const message = String(data.get("message") || "").trim();
+
+    setSending(true);
+    setSent(false);
+    setError("");
+
+    try {
+      const res = await fetch(
+        "https://formsubmit.co/ajax/deadlockagency@gmail.com",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            category,
+            message,
+            _subject: `New DEADLOCK Inquiry (${category}) from ${name}`,
+          }),
+        }
+      );
+
+      if (res.ok) {
+        setSent(true);
+        formEl.reset();
+      } else {
+        throw new Error("Form service returned an error");
+      }
+    } catch {
+      const subject = encodeURIComponent(
+        `Project Inquiry (${category}) - ${name}`
+      );
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nCategory: ${category}\n\n${message}`
+      );
+      window.location.href = `mailto:deadlockagency@gmail.com?subject=${subject}&body=${body}`;
+      setError(
+        "Opened your email client to send directly to deadlockagency@gmail.com."
+      );
+    } finally {
+      setSending(false);
+    }
+  };
 
   return (
     <section id="contact" data-section="contact" className="bg-transparent text-[#141418] py-28 md:py-40 relative overflow-hidden">
@@ -67,8 +127,15 @@ export default function DeadlockContactSection() {
 
           {/* Right Interactive Form */}
           <div className="lg:col-span-7 bg-[#141418]/92 border border-[#141418]/20 rounded-3xl p-8 md:p-12 shadow-2xl backdrop-blur-xl text-white">
-            <form onSubmit={form.onSubmit} className="flex flex-col gap-6">
-              {form.honeypot}
+            <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+              <input
+                type="text"
+                name="_hp"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
@@ -134,10 +201,10 @@ export default function DeadlockContactSection() {
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.99 }}
                 type="submit"
-                disabled={form.sending}
+                disabled={sending}
                 className="w-full py-4 px-8 bg-[#F5F2EB] text-[#141418] hover:bg-[#E8E1D5] font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
-                {form.sending ? (
+                {sending ? (
                   <span>Sending Message...</span>
                 ) : (
                   <>
@@ -147,15 +214,15 @@ export default function DeadlockContactSection() {
                 )}
               </motion.button>
 
-              {form.sent && (
+              {sent && (
                 <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm text-center">
-                  Thank you! Your message has been transmitted successfully. We will be in touch within 24 hours.
+                  Thank you! Your message has been sent to deadlockagency@gmail.com. We will be in touch within 24 hours.
                 </div>
               )}
 
-              {form.failed && (
-                <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-sm text-center">
-                  {form.error || "Form submission notice: Form sends once published on Webild."}
+              {error && (
+                <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-sm text-center">
+                  {error}
                 </div>
               )}
             </form>
