@@ -329,6 +329,16 @@ export default function ProjectShowcase() {
     };
   }, [viewMode, filteredProjects.length]);
 
+  // Lock body scroll when modal is open
+  useEffect(() => {
+    if (!selectedProjectModal) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [selectedProjectModal]);
+
   const handleStepClick = (index: number) => {
     const el = carouselContainerRef.current;
     if (!el || filteredProjects.length <= 1) return;
@@ -710,105 +720,75 @@ export default function ProjectShowcase() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md"
+              data-lenis-prevent
+              className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
               onClick={() => setSelectedProjectModal(null)}
             >
               <motion.div
                 initial={{ scale: 0.95, opacity: 0, y: 20 }}
                 animate={{ scale: 1, opacity: 1, y: 0 }}
                 exit={{ scale: 0.95, opacity: 0, y: 20 }}
+                data-lenis-prevent
                 onClick={(e) => e.stopPropagation()}
-                className="bg-slate-950 border border-slate-800 rounded-2xl md:rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 md:p-10 shadow-2xl relative text-white"
+                className="bg-[#141418] border border-white/15 rounded-2xl md:rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto overscroll-contain p-6 md:p-10 shadow-2xl relative text-white"
               >
-                {/* Close Button */}
-                <button
-                  onClick={() => setSelectedProjectModal(null)}
-                  className="absolute top-6 right-6 p-2 rounded-full bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+                {/* Top-Right Actions: Visit Link + Close Button */}
+                <div className="absolute top-6 right-6 flex items-center gap-2.5 z-10">
+                  <a
+                    href={selectedProjectModal.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F5F2EB] text-[#141418] font-mono text-xs uppercase tracking-widest font-medium hover:bg-[#E8E1D5] transition-colors cursor-pointer"
+                  >
+                    <span>Visit Site</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                  <button
+                    onClick={() => setSelectedProjectModal(null)}
+                    aria-label="Close modal"
+                    className="p-2 rounded-full bg-black/50 border border-white/15 text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
 
-                {/* Modal Header */}
-                <div className="mb-6">
-                  <div className="flex items-center gap-2 font-mono text-xs text-slate-400 mb-2">
+                {/* Modal Header + Project Details */}
+                <div className="mb-6 pr-36">
+                  <div className="flex items-center gap-2 font-mono text-xs text-zinc-400 mb-2">
                     <span>{selectedProjectModal.number}</span>
                     <span>/</span>
                     <span className="uppercase">{selectedProjectModal.category}</span>
                     <span>/</span>
-                    <span className="text-slate-500">{selectedProjectModal.client}</span>
+                    <span className="text-zinc-500">{selectedProjectModal.client}</span>
                   </div>
                   <h3 className="text-3xl md:text-5xl font-light text-white mb-2 tracking-tight">
                     {selectedProjectModal.title}
                   </h3>
-                  <p className="text-slate-400 text-xs font-mono uppercase tracking-wider">{selectedProjectModal.tagline}</p>
-                </div>
-
-                {/* Device Viewport Selector in Modal */}
-                <div className="mb-4 flex items-center justify-between">
-                  <div className="inline-flex items-center gap-1 p-1 bg-slate-900 rounded-full border border-slate-800 font-mono text-xs">
-                    <button
-                      onClick={() => toggleDeviceMode(selectedProjectModal.id, "desktop")}
-                      className={`flex items-center gap-1.5 px-3 py-1 rounded-full transition-all cursor-pointer ${
-                        (deviceModes[selectedProjectModal.id] || "desktop") === "desktop"
-                          ? "bg-white text-black font-medium"
-                          : "text-slate-400 hover:text-white"
-                      }`}
-                    >
-                      <Monitor className="w-3.5 h-3.5" />
-                      <span>Desktop</span>
-                    </button>
-                    <button
-                      onClick={() => toggleDeviceMode(selectedProjectModal.id, "tablet")}
-                      className={`flex items-center gap-1.5 px-3 py-1 rounded-full transition-all cursor-pointer ${
-                        deviceModes[selectedProjectModal.id] === "tablet"
-                          ? "bg-white text-black font-medium"
-                          : "text-slate-400 hover:text-white"
-                      }`}
-                    >
-                      <Tablet className="w-3.5 h-3.5" />
-                      <span>Tablet</span>
-                    </button>
-                    <button
-                      onClick={() => toggleDeviceMode(selectedProjectModal.id, "mobile")}
-                      className={`flex items-center gap-1.5 px-3 py-1 rounded-full transition-all cursor-pointer ${
-                        deviceModes[selectedProjectModal.id] === "mobile"
-                          ? "bg-white text-black font-medium"
-                          : "text-slate-400 hover:text-white"
-                      }`}
-                    >
-                      <Smartphone className="w-3.5 h-3.5" />
-                      <span>Mobile</span>
-                    </button>
-                  </div>
-
-                  <span className="text-xs font-mono text-emerald-400 flex items-center gap-1.5">
-                    <Activity className="w-3.5 h-3.5 animate-pulse" /> Live Telemetry
-                  </span>
+                  <p className="text-[#E8E1D5] text-xs font-mono uppercase tracking-wider mb-4">
+                    {selectedProjectModal.tagline}
+                  </p>
+                  <p className="text-zinc-300 text-sm md:text-base font-light leading-relaxed max-w-3xl">
+                    {selectedProjectModal.description}
+                  </p>
                 </div>
 
                 {/* Preview Image */}
-                <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 mb-8 flex items-center justify-center min-h-[300px]">
+                <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/50 mb-6 flex items-center justify-center">
                   <img
-                    src={
-                      (deviceModes[selectedProjectModal.id] || "desktop") === "mobile"
-                        ? selectedProjectModal.mobileImage
-                        : deviceModes[selectedProjectModal.id] === "tablet"
-                        ? selectedProjectModal.tabletImage
-                        : selectedProjectModal.desktopImage
-                    }
+                    src={selectedProjectModal.desktopImage}
                     alt={selectedProjectModal.title}
-                    className="w-full h-auto max-h-[420px] object-cover"
+                    className="w-full h-auto max-h-[320px] object-cover"
                   />
                 </div>
 
                 {/* Metrics Row */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                   {selectedProjectModal.metrics.map((m, i) => (
                     <div
                       key={i}
-                      className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 font-mono"
+                      className="p-4 rounded-xl bg-black/45 border border-white/10 font-mono"
                     >
-                      <div className="text-xs text-slate-500 mb-1">{m.label}</div>
+                      <div className="text-xs text-zinc-400 mb-1">{m.label}</div>
                       <div className="text-2xl font-light text-white">{m.value}</div>
                     </div>
                   ))}
@@ -816,13 +796,13 @@ export default function ProjectShowcase() {
 
                 {/* Architectural Breakdown */}
                 <div className="mb-8">
-                  <h4 className="text-xs font-mono text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2">
-                    <Zap className="w-4 h-4 text-white" /> Architectural Highlights
+                  <h4 className="text-xs font-mono text-zinc-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                    <Zap className="w-4 h-4 text-[#E8E1D5]" /> Key Highlights
                   </h4>
                   <ul className="space-y-3">
                     {selectedProjectModal.architecturalHighlights.map((highlight, idx) => (
-                      <li key={idx} className="flex items-start gap-3 text-slate-300 text-sm font-light leading-relaxed">
-                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2 shrink-0" />
+                      <li key={idx} className="flex items-start gap-3 text-zinc-300 text-sm font-light leading-relaxed">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#E8E1D5] mt-2 shrink-0" />
                         <span>{highlight}</span>
                       </li>
                     ))}
@@ -830,12 +810,12 @@ export default function ProjectShowcase() {
                 </div>
 
                 {/* Footer Modal Actions */}
-                <div className="flex items-center justify-between pt-6 border-t border-slate-800">
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/10">
                   <div className="flex flex-wrap gap-2">
                     {selectedProjectModal.tags.map((t) => (
                       <span
                         key={t}
-                        className="px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-400 text-xs font-mono"
+                        className="px-2.5 py-1 rounded-full bg-black/50 border border-white/10 text-zinc-300 text-xs font-mono"
                       >
                         {t}
                       </span>
@@ -846,9 +826,9 @@ export default function ProjectShowcase() {
                     href={selectedProjectModal.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-slate-950 font-mono text-xs uppercase tracking-widest font-medium hover:bg-slate-200 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F5F2EB] text-[#141418] font-mono text-xs uppercase tracking-widest font-medium hover:bg-[#E8E1D5] transition-colors cursor-pointer"
                   >
-                    <span>Launch Project</span>
+                    <span>Visit Website</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
                 </div>

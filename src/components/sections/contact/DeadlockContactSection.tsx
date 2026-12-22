@@ -72,7 +72,7 @@ export default function DeadlockContactSection() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label htmlFor="name" className="block text-xs font-mono text-slate-400 uppercase mb-2">
+                  <label htmlFor="name" className="block text-xs font-mono text-zinc-400 uppercase mb-2">
                     Your Name
                   </label>
                   <input
@@ -80,13 +80,13 @@ export default function DeadlockContactSection() {
                     name="name"
                     type="text"
                     required
-                    placeholder="Marcus Vance"
-                    className="w-full px-4 py-3.5 bg-slate-950/80 border border-slate-800 rounded-xl text-white placeholder:text-slate-600 focus:outline-none focus:border-white/50 text-sm transition-colors"
+                    placeholder="B S Koushik"
+                    className="w-full px-4 py-3.5 bg-black/50 border border-white/10 rounded-xl text-white placeholder:text-zinc-500 focus:outline-none focus:border-white/40 text-sm transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-xs font-mono text-slate-400 uppercase mb-2">
+                  <label htmlFor="email" className="block text-xs font-mono text-zinc-400 uppercase mb-2">
                     Email Address
                   </label>
                   <input
@@ -94,30 +94,30 @@ export default function DeadlockContactSection() {
                     name="email"
                     type="email"
                     required
-                    placeholder=""
-                    className="w-full px-4 py-3.5 bg-slate-950/80 border border-slate-800 rounded-xl text-white placeholder:text-slate-600 focus:outline-none focus:border-white/50 text-sm transition-colors"
+                    placeholder="deadlockagency@gmail.com"
+                    className="w-full px-4 py-3.5 bg-black/50 border border-white/10 rounded-xl text-white placeholder:text-zinc-500 focus:outline-none focus:border-white/40 text-sm transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="subject" className="block text-xs font-mono text-slate-400 uppercase mb-2">
+                <label htmlFor="subject" className="block text-xs font-mono text-zinc-400 uppercase mb-2">
                   Project Category
                 </label>
                 <select
                   id="subject"
                   name="category"
-                  className="w-full px-4 py-3.5 bg-slate-950/80 border border-slate-800 rounded-xl text-white focus:outline-none focus:border-white/50 text-sm transition-colors"
+                  className="w-full px-4 py-3.5 bg-black/50 border border-white/10 rounded-xl text-white focus:outline-none focus:border-white/40 text-sm transition-colors"
                 >
-                  <option value="WebGL & 3D Interactive">WebGL & 3D Interactive Website</option>
-                  <option value="Enterprise Web Application">Enterprise Web Application</option>
-                  <option value="UI/UX & Brand Systems">UI/UX & Brand Design System</option>
-                  <option value="Autonomous AI & Automation">Autonomous AI & Business Automation</option>
+                  <option value="WebGL & 3D Interactive" className="bg-[#141418]">WebGL & 3D Interactive Website</option>
+                  <option value="Enterprise Web Application" className="bg-[#141418]">Enterprise Web Application</option>
+                  <option value="UI/UX & Brand Systems" className="bg-[#141418]">UI/UX & Brand Design System</option>
+                  <option value="Autonomous AI & Automation" className="bg-[#141418]">Autonomous AI & Business Automation</option>
                 </select>
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-xs font-mono text-slate-400 uppercase mb-2">
+                <label htmlFor="message" className="block text-xs font-mono text-zinc-400 uppercase mb-2">
                   Project Details
                 </label>
                 <textarea
@@ -126,7 +126,7 @@ export default function DeadlockContactSection() {
                   required
                   rows={4}
                   placeholder="Tell us about your brand goals, scope, and timeline..."
-                  className="w-full px-4 py-3.5 bg-slate-950/80 border border-slate-800 rounded-xl text-white placeholder:text-slate-600 focus:outline-none focus:border-white/50 text-sm transition-colors resize-none"
+                  className="w-full px-4 py-3.5 bg-black/50 border border-white/10 rounded-xl text-white placeholder:text-zinc-500 focus:outline-none focus:border-white/40 text-sm transition-colors resize-none"
                 />
               </div>
 
@@ -135,7 +135,7 @@ export default function DeadlockContactSection() {
                 whileTap={{ scale: 0.99 }}
                 type="submit"
                 disabled={form.sending}
-                className="w-full py-4 px-8 bg-white text-slate-950 hover:bg-slate-200 font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full py-4 px-8 bg-[#F5F2EB] text-[#141418] hover:bg-[#E8E1D5] font-semibold text-sm rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {form.sending ? (
                   <span>Sending Message...</span>

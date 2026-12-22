@@ -126,16 +126,16 @@ export default function DeadlockBentoGrid() {
 
                 {/* Card Top: Icon & Category */}
                 <div className="flex items-center justify-between mb-8 z-10">
-                  <div className="w-12 h-12 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center text-white group-hover:scale-110 group-hover:bg-white group-hover:text-black transition-all duration-300">
+                  <div className="w-12 h-12 rounded-2xl bg-black/50 border border-white/10 flex items-center justify-center text-white group-hover:scale-110 group-hover:bg-[#F5F2EB] group-hover:text-[#141418] transition-all duration-300">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <span className="text-[11px] font-mono text-slate-400 uppercase tracking-widest px-3 py-1 rounded-full bg-slate-950 border border-slate-800">
+                  <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-widest px-3 py-1 rounded-full bg-black/50 border border-white/10">
                     {item.category}
                   </span>
                 </div>
 
                 {/* Card Micro-Visualizer / Interactive Micro Animation */}
-                <div className="relative h-28 my-4 rounded-xl bg-slate-950/80 border border-slate-800/80 p-4 overflow-hidden flex items-center justify-center font-mono text-xs text-slate-400">
+                <div className="relative h-28 my-4 rounded-xl bg-black/45 border border-white/10 p-4 overflow-hidden flex items-center justify-center font-mono text-xs text-zinc-400">
                   {item.interactiveType === "3d" && (
                     <div className="w-full flex items-center justify-around">
                       <motion.div
@@ -147,7 +147,7 @@ export default function DeadlockBentoGrid() {
                           3D
                         </div>
                       </motion.div>
-                      <div className="text-[11px] text-slate-300">
+                      <div className="text-[11px] text-zinc-300">
                         <div>SHADER: GLSL</div>
                         <div className="text-emerald-400">FPS: 60.0</div>
                       </div>
@@ -155,10 +155,10 @@ export default function DeadlockBentoGrid() {
                   )}
 
                   {item.interactiveType === "code" && (
-                    <div className="w-full text-slate-300 text-[11px] leading-relaxed">
-                      <div className="text-slate-500">// WebAssembly execution</div>
+                    <div className="w-full text-zinc-300 text-[11px] leading-relaxed">
+                      <div className="text-zinc-500">// WebAssembly execution</div>
                       <div>
-                        <span className="text-purple-400">export</span> <span className="text-blue-400">fn</span> <span className="text-amber-300">render_telemetry</span>() {"{"}
+                        <span className="text-amber-200">export</span> <span className="text-[#E8E1D5]">fn</span> <span className="text-amber-300">render_telemetry</span>() {"{"}
                       </div>
                       <div className="pl-4 text-emerald-400">
                         sys::dispatch_buffer();
@@ -196,13 +196,13 @@ export default function DeadlockBentoGrid() {
                   {item.interactiveType === "ai" && (
                     <div className="w-full flex items-center justify-between px-2">
                       <div className="flex items-center gap-2">
-                        <Bot className="w-5 h-5 text-cyan-400" />
-                        <span className="text-cyan-300 text-xs">Neural Embedding</span>
+                        <Bot className="w-5 h-5 text-[#E8E1D5]" />
+                        <span className="text-[#F5F2EB] text-xs">Neural Embedding</span>
                       </div>
                       <motion.div
                         animate={{ opacity: [0.4, 1, 0.4] }}
                         transition={{ duration: 1.5, repeat: Infinity }}
-                        className="inline-flex items-center gap-1 text-[10px] text-slate-400"
+                        className="inline-flex items-center gap-1 text-[10px] text-zinc-400"
                       >
                         <Sparkles className="w-3 h-3 text-amber-300" />
                         <span>LLM Active</span>
@@ -212,9 +212,9 @@ export default function DeadlockBentoGrid() {
 
                   {item.interactiveType === "chart" && (
                     <div className="w-full flex items-end justify-between gap-3 h-16 pt-4">
-                      <motion.div animate={{ height: isHovered ? "80%" : "50%" }} className="w-full bg-slate-800 rounded-t" />
-                      <motion.div animate={{ height: isHovered ? "100%" : "70%" }} className="w-full bg-white rounded-t" />
-                      <motion.div animate={{ height: isHovered ? "60%" : "40%" }} className="w-full bg-slate-700 rounded-t" />
+                      <motion.div animate={{ height: isHovered ? "80%" : "50%" }} className="w-full bg-zinc-700 rounded-t" />
+                      <motion.div animate={{ height: isHovered ? "100%" : "70%" }} className="w-full bg-[#F5F2EB] rounded-t" />
+                      <motion.div animate={{ height: isHovered ? "60%" : "40%" }} className="w-full bg-zinc-600 rounded-t" />
                       <motion.div animate={{ height: isHovered ? "90%" : "85%" }} className="w-full bg-emerald-400 rounded-t" />
                     </div>
                   )}
@@ -225,7 +225,7 @@ export default function DeadlockBentoGrid() {
                   <h3 className="text-xl md:text-2xl font-light text-white mb-2">
                     {item.title}
                   </h3>
-                  <p className="text-xs md:text-sm text-slate-400 font-light leading-relaxed">
+                  <p className="text-xs md:text-sm text-zinc-400 font-light leading-relaxed">
                     {item.description}
                   </p>
                 </div>

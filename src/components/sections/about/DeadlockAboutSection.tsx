@@ -126,10 +126,10 @@ export default function DeadlockAboutSection() {
                   className="group bg-[#141418]/90 backdrop-blur-md border border-[#141418]/20 hover:border-[#141418]/50 rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between gap-6 text-white"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono text-cyan-400 font-semibold">
+                    <span className="text-xs font-mono text-[#E8E1D5] font-semibold">
                       {item.step}
                     </span>
-                    <div className="w-9 h-9 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 group-hover:text-white group-hover:border-slate-600 transition-colors">
+                    <div className="w-9 h-9 rounded-full bg-black/50 border border-white/10 flex items-center justify-center text-zinc-400 group-hover:text-white group-hover:border-white/30 transition-colors">
                       <Icon className="w-4 h-4" />
                     </div>
                   </div>
@@ -138,7 +138,7 @@ export default function DeadlockAboutSection() {
                     <h3 className="text-lg font-light text-white tracking-tight">
                       {item.title}
                     </h3>
-                    <p className="text-xs md:text-sm text-slate-400 font-light leading-relaxed">
+                    <p className="text-xs md:text-sm text-zinc-400 font-light leading-relaxed">
                       {item.description}
                     </p>
                   </div>
